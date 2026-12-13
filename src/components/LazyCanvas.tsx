@@ -1,6 +1,28 @@
 import { Suspense, useEffect, useRef, useState, type ComponentType, type LazyExoticComponent } from 'react';
 import { hasWebGL, lowPower, useInView } from '../lib/env';
 
+let interactedOnce = false;
+const waiters = new Set<() => void>();
+if (typeof window !== 'undefined') {
+  const fire = () => {
+    if (interactedOnce) return;
+    interactedOnce = true;
+    waiters.forEach((w) => w());
+    ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel'].forEach((e) => window.removeEventListener(e, fire));
+  };
+  ['scroll', 'pointermove', 'pointerdown', 'touchstart', 'keydown', 'wheel'].forEach((e) => window.addEventListener(e, fire, { passive: true }));
+}
+function useFirstInteraction() {
+  const [on, setOn] = useState(interactedOnce);
+  useEffect(() => {
+    if (interactedOnce) return setOn(true);
+    const w = () => setOn(true);
+    waiters.add(w);
+    return () => void waiters.delete(w);
+  }, []);
+  return on;
+}
+
 export interface SceneProps {
   active: boolean;
   onReady: () => void;
@@ -29,18 +51,12 @@ export function LazyCanvas<P extends object>({ poster, posterAlt, label, scene: 
   const [ready, setReady] = useState(false);
   const [gl] = useState(() => (typeof window === 'undefined' ? false : hasWebGL() && !lowPower()));
 
+  // 3D loads only after the visitor first interacts (scroll, pointer, touch, key), so the
+  // first paint and main thread stay free for the poster and the page's text.
+  const interacted = useFirstInteraction();
   useEffect(() => {
-    if (!gl || armed || !inView) return;
-    const start = () => setArmed(true);
-    const ric = 'requestIdleCallback' in window ? window.requestIdleCallback.bind(window) : null;
-    if (document.readyState === 'complete') {
-      const id = ric ? ric(start, { timeout: 1500 }) : window.setTimeout(start, 300);
-      return () => (ric ? window.cancelIdleCallback(id) : clearTimeout(id));
-    }
-    const onLoad = () => (ric ? ric(start, { timeout: 1500 }) : setTimeout(start, 300));
-    window.addEventListener('load', onLoad, { once: true });
-    return () => window.removeEventListener('load', onLoad);
-  }, [gl, armed, inView]);
+    if (gl && !armed && inView && interacted) setArmed(true);
+  }, [gl, armed, inView, interacted]);
 
   return (
     <div ref={ref} className={className} role="img" aria-label={label}>

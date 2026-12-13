@@ -29,8 +29,9 @@ export function Nav() {
       style={{ background: scrolled ? 'rgba(31,27,24,.94)' : 'transparent', backdropFilter: scrolled ? 'blur(8px)' : undefined }}
     >
       <nav aria-label="Main" className="wrap flex h-[72px] items-center justify-between gap-4">
-        <a href="#top" className="flex items-center gap-3 text-[var(--cream)] no-underline" aria-label="Memphis Best Soul Food, back to top">
+        <a href="#top" className="flex items-center gap-3 text-[var(--cream)] no-underline">
           <Logo size={50} title={false} />
+          <span className="sr-only sm:hidden">Memphis Best Soul Food</span>
           <span className="hidden font-display text-lg uppercase leading-none tracking-wide sm:block">
             Memphis Best
             <br />
