@@ -12,7 +12,17 @@ Design notes are in [DESIGN.md](DESIGN.md).
 
 ## Lighthouse (mobile, live URL)
 
-LIGHTHOUSE_SCORES
+Measured Dec 13, 2026 with Lighthouse 13.8 (mobile emulation), two runs on the live URL:
+
+| Category | Score |
+|---|---|
+| Performance | 98–99 (LCP 1.7 s, TBT 20–80 ms, CLS 0.03) |
+| Accessibility | 100 |
+| Best practices | 100 |
+| SEO | 63 live (lowered only by the intentional `noindex`); **100** with `isApprovedByOwner: true` (local build) |
+
+The 3D scenes load after the visitor first scrolls, taps or moves the pointer; until then (and
+without WebGL, or with reduced motion) the pre-rendered posters and a 2D SVG plate builder are shown.
 
 ## What we found at memphisbestsoulfood.com
 
