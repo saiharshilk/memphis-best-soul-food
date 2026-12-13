@@ -1,0 +1,47 @@
+/* Design tokens — "Sunday Supper on South Third". See DESIGN.md. */
+:root {
+  /* Palette */
+  --cream: #f8f1e4;
+  --cream-deep: #efe3cc;
+  --cast-iron: #1f1b18;
+  --cast-iron-2: #2a2420;
+  --collard: #2f5d3a;
+  --collard-deep: #234a2c;
+  --yam: #d9642b;
+  --cornbread: #e8b84a;
+  --cobbler: #b5563a;
+  --river: #2b4c6f;
+  --gingham-red: #b8282e;
+  --steel: #c9ccce;
+
+  /* Text */
+  --ink: var(--cast-iron);
+  --ink-muted: #5a4e44; /* 7.3:1 on cream */
+  --ink-on-dark: #f8f1e4;
+  --ink-on-dark-muted: #d8cbb6;
+
+  /* Type */
+  --font-display: 'Alfa Slab One', 'Rockwell', Georgia, serif;
+  --font-serif: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-marker: 'Permanent Marker', 'Comic Sans MS', cursive;
+  --font-script: 'Yellowtail', cursive;
+  --font-body: 'Source Sans 3 Variable', 'Source Sans 3', system-ui, sans-serif;
+
+  --step-h1: clamp(3rem, 9vw, 7.75rem);
+  --step-h2: clamp(2.25rem, 6vw, 4.5rem);
+  --step-h3: clamp(1.35rem, 2.2vw, 1.75rem);
+  --step-body: 1.0625rem;
+  --step-small: 0.9375rem;
+
+  /* Space & shape */
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --wrap: 1240px;
+  --radius: 6px;
+  --radius-lg: 14px;
+  --stitch: 2px dashed color-mix(in srgb, var(--cast-iron) 35%, transparent);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur: 360ms;
+}
